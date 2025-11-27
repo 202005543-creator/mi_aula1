@@ -1,0 +1,1758 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mi Aula Virtual - Cuaderno Pedagógico</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    *{
+      box-sizing:border-box;
+      margin:0;
+      padding:0;
+      font-family:Arial,Helvetica,sans-serif
+    }
+    body{
+      min-height:100vh;
+      background:linear-gradient(135deg,#4f8dfb,#7fb3ff);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:10px;
+    }
+    #app{
+      width:100%;
+      max-width:1200px;
+      background:#f7f9fc;
+      border-radius:18px;
+      box-shadow:0 10px 25px rgba(0,0,0,.2);
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+    }
+    header{
+      background:#0f6dbb;
+      color:#fff;
+      padding:10px 20px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    }
+    header h1{font-size:20px}
+    header small{display:block;font-size:11px;opacity:.9}
+    #topButtons{display:flex;gap:8px}
+    .top-btn{
+      border:none;border-radius:16px;padding:6px 14px;
+      cursor:pointer;font-size:12px;font-weight:bold;
+    }
+    .guardar{background:#1abc9c;color:#fff}
+    .cerrar{background:#e74c3c;color:#fff}
+    main{display:flex;min-height:420px}
+
+    /* Menú lateral */
+    #sidebar{
+      width:210px;
+      background:#e9f1fb;
+      padding:10px;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      border-right:1px solid #cbd6ec;
+    }
+    #sidebar h3{
+      font-size:13px;margin-bottom:4px;color:#345;padding-left:4px;
+    }
+    .menu-btn{
+      width:100%;text-align:left;padding:7px 10px;
+      border-radius:10px;border:none;cursor:pointer;
+      font-size:12px;background:#fff;color:#124;
+      box-shadow:0 1px 2px rgba(0,0,0,.08);
+    }
+    .menu-btn.active{background:#4f8dfb;color:#fff}
+
+    /* Contenido */
+    #content{
+      flex:1;
+      padding:15px 18px 18px;
+      overflow-y:auto;
+    }
+    h2.section-title{font-size:18px;margin-bottom:6px;color:#234}
+    p.subtitle{font-size:12px;margin-bottom:10px;color:#566}
+    .card{
+      background:#fff;border-radius:12px;
+      padding:12px;margin-bottom:10px;
+      box-shadow:0 2px 4px rgba(0,0,0,.06);
+    }
+    .card h3{font-size:14px;margin-bottom:6px;color:#234}
+    .card-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+      gap:10px;
+    }
+    label{
+      font-size:11px;display:block;margin-bottom:2px;color:#345;
+    }
+    input,select,textarea{
+      width:100%;padding:5px 7px;
+      border-radius:8px;border:1px solid #ccd4e0;
+      font-size:11px;
+    }
+    textarea{resize:vertical;min-height:60px}
+    input[type="file"]{padding:3px;font-size:10px}
+    button.small{
+      padding:5px 10px;border-radius:10px;border:none;
+      font-size:11px;cursor:pointer;background:#4f8dfb;color:#fff;
+      margin-top:4px;
+    }
+    button.danger{background:#e74c3c}
+    table{
+      width:100%;border-collapse:collapse;
+      font-size:11px;margin-top:6px;
+    }
+    th,td{
+      border:1px solid #d4dcec;
+      padding:3px 4px;text-align:center;
+    }
+    th{background:#eef3fb}
+    .pill{
+      display:inline-block;padding:3px 7px;border-radius:999px;
+      font-size:10px;background:#dfefff;color:#245;
+      margin-right:4px;margin-bottom:3px;
+    }
+    .status-aprobado{
+      background:#e3f8f0;color:#127a4a;
+      padding:4px 8px;border-radius:999px;
+      font-size:11px;display:inline-block;margin-top:4px;
+    }
+    .status-reprobado{
+      background:#fde2e2;color:#b02020;
+      padding:4px 8px;border-radius:999px;
+      font-size:11px;display:inline-block;margin-top:4px;
+    }
+    .profile-header{
+      background:#123a63;color:#fff;
+      padding:10px 14px;border-radius:10px 10px 0 0;
+      font-size:13px;
+    }
+    .profile-body{
+      background:#fff;border-radius:0 0 10px 10px;
+      padding:10px 14px;box-shadow:0 2px 4px rgba(0,0,0,.08);
+    }
+    .avatar{
+      width:70px;height:70px;border-radius:50%;
+      background:#cfd9ea;display:flex;
+      align-items:center;justify-content:center;
+      font-size:11px;color:#455;overflow:hidden;
+    }
+    .avatar img{width:100%;height:100%;object-fit:cover}
+
+    /* Login */
+    #loginScreen{padding:30px 30px 35px;text-align:center}
+    #loginCard{
+      max-width:420px;margin:0 auto;background:#fff;
+      border-radius:18px;padding:20px 22px 18px;
+      box-shadow:0 10px 25px rgba(0,0,0,.18);
+    }
+    #loginCard h2{font-size:22px;margin-bottom:4px;color:#234}
+    #loginCard p{font-size:12px;margin-bottom:10px;color:#567}
+    #loginForm label{text-align:left}
+    #loginForm input{margin-bottom:8px}
+    #loginForm button{
+      width:100%;border-radius:16px;
+      padding:7px;border:none;background:#4f8dfb;
+      color:#fff;font-size:13px;cursor:pointer;margin-top:4px;
+    }
+    .hint{font-size:10px;color:#777;margin-top:4px}
+
+    /* Vista tablet */
+    @media (max-width:800px){
+      main{flex-direction:column}
+      #sidebar{width:100%;flex-direction:row;flex-wrap:wrap}
+      .menu-btn{flex:1}
+    }
+
+    /* Vista móvil pequeña */
+    @media (max-width:600px){
+      body{
+        padding:4px;
+      }
+      #app{
+        max-width:100%;
+        border-radius:10px;
+      }
+      header{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+      #topButtons{
+        width:100%;
+        justify-content:flex-end;
+      }
+      h2.section-title{font-size:16px;}
+      table{font-size:10px;}
+      #sidebar{
+        position:sticky;
+        top:0;
+        z-index:5;
+        overflow-x:auto;
+      }
+    }
+  </style>
+</head>
+<body>
+<div id="app">
+  <header id="mainHeader" style="display:none">
+    <div>
+      <h1>Mi Aula Virtual</h1>
+      <small id="headerSubtitle">Cuaderno pedagógico digital</small>
+    </div>
+    <div id="topButtons">
+      <button class="top-btn guardar" id="btnGuardar" onclick="saveAll()">Guardar todo</button>
+      <button class="top-btn cerrar" onclick="logout()">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <!-- LOGIN -->
+  <div id="loginScreen">
+    <div id="loginCard">
+      <h2>Mi Aula Virtual</h2>
+      <!-- Este texto se actualiza automáticamente con los datos de la U.E. -->
+      <p id="loginSubtitle">Cuaderno pedagógico digital</p>
+      <form id="loginForm" onsubmit="doLogin(event)">
+        <label>Carnet de identidad</label>
+        <input type="text" id="loginCi" placeholder="Ej. 123456" required>
+        <label>Fecha de nacimiento</label>
+        <input type="text" id="loginFecha" placeholder="dd/mm/aaaa o ddmmaaaa" required>
+        <button type="submit">Ingresar</button>
+        <div class="hint">
+          Director: CI <strong>00000000</strong> – Fecha <strong>00000000</strong><br>
+          Ejemplo Docente: CI <strong>00000000</strong> – Fecha <strong>00/00/0000</strong><br>
+          Estudiantes: su CI + fecha de nacimiento que tú registres.
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- PANEL -->
+  <div id="panel" style="display:none">
+    <main>
+      <aside id="sidebar"></aside>
+      <section id="content"></section>
+    </main>
+  </div>
+</div>
+
+<script>
+/* ==== CONSTANTES Y ROLES ==== */
+const AREAS = [
+  "Matemáticas","Lenguaje","Ciencias Sociales",
+  "Ciencias Naturales","Técnica Tecnológica",
+  "Educación Física","Música","Religión","Artes Plásticas"
+];
+const TRIMESTRES = ["1","2","3"];
+
+// Puedes ajustar estos datos a lo que tú quieras usar
+const DIRECTOR = {ci:"000001",fecha:"123456789"};
+
+const DOCENTES = [
+  {ci:"1010101",fecha:"01012001",cursoId:"1A",nombre:"Docente Primero A"},
+  {ci:"1010102",fecha:"02022001",cursoId:"1B",nombre:"Docente Primero B"},
+  {ci:"1111111",fecha:"01012000",cursoId:"2A",nombre:"Docente Segundo A"},
+  {ci:"2222222",fecha:"02022000",cursoId:"2B",nombre:"Docente Segundo B"},
+  {ci:"3333333",fecha:"03032000",cursoId:"3A",nombre:"Docente Tercero A"},
+  {ci:"4444444",fecha:"04042000",cursoId:"3B",nombre:"Docente Tercero B"},
+  {ci:"5555555",fecha:"05052000",cursoId:"4A",nombre:"Docente Cuarto A"},
+  {ci:"6666666",fecha:"06062000",cursoId:"4B",nombre:"Docente Cuarto B"},
+  {ci:"7777777",fecha:"07072000",cursoId:"5A",nombre:"Docente Quinto A"},
+  {ci:"8888888",fecha:"08082000",cursoId:"5B",nombre:"Docente Quinto B"},
+  {ci:"9999999",fecha:"09092000",cursoId:"6A",nombre:"Docente Sexto A"},
+  {ci:"1231231",fecha:"10102000",cursoId:"6B",nombre:"Docente Sexto B"}
+];
+
+let data = loadData();
+let currentUser = null;
+let currentSection = "";
+
+// edición de estudiante
+let estEditandoId = null;
+
+// filtros para notas del alumno
+let filtroNotasAreaAlumno = "todos";
+let filtroNotasTrimAlumno = "todos";
+
+/* ==== LOCALSTORAGE ==== */
+function loadData(){
+  const s = localStorage.getItem("miAulaVirtual");
+  if(s){
+    try{
+      const obj = JSON.parse(s);
+      if(!obj.docentesCursos) obj.docentesCursos={};
+      if(!obj.config) obj.config={permiteCambioCursoDocente:false};
+      if(!obj.ue) obj.ue={
+        unidadEducativa:"",
+        distrito:"",
+        subsistema:"",
+        psp:"",
+        pcpya:"",
+        codigoCie:"",
+        gestion:"",
+        logo:null
+      };
+      return obj;
+    }catch(e){}
+  }
+  const cursos = {};
+  ["1A","1B","2A","2B","3A","3B","4A","4B","5A","5B","6A","6B"].forEach(id=>{
+    cursos[id] = {
+      estudiantes:[],
+      asistenciaDiaria:[],
+      notas:{},
+      trabajosInd:[],
+      trabajosGru:[],
+      materiales:[],
+      mensajes:[]
+    };
+  });
+  return {
+    ue:{
+      unidadEducativa:"",
+      distrito:"",
+      subsistema:"",
+      psp:"",
+      pcpya:"",
+      codigoCie:"",
+      gestion:"",
+      logo:null
+    },
+    cursos,
+    docentesCursos:{},
+    config:{permiteCambioCursoDocente:false}
+  };
+}
+function saveAll(){
+  localStorage.setItem("miAulaVirtual",JSON.stringify(data));
+  alert("✅ Cambios guardados en este dispositivo.");
+}
+
+/* ==== LOGIN SUBTITLE & HEADER (depende de datos U.E.) ==== */
+function refreshLoginSubtitle(){
+  const el = document.getElementById("loginSubtitle");
+  if(!el) return;
+  const ue = data.ue || {};
+  if(ue.unidadEducativa && ue.gestion){
+    el.innerHTML = `${ue.unidadEducativa}<br><strong>Gestión ${ue.gestion}</strong>`;
+  }else{
+    el.innerHTML = "Cuaderno pedagógico digital";
+  }
+}
+
+function updateHeaderTitleUE(){
+  const ue = data.ue || {};
+  const h1 = document.querySelector("#mainHeader h1");
+  const small = document.getElementById("headerSubtitle");
+  if(h1){
+    h1.textContent = ue.unidadEducativa || "Mi Aula Virtual";
+  }
+  if(small){
+    if(ue.gestion){
+      small.innerHTML = `Gestión ${ue.gestion} – Cuaderno pedagógico digital`;
+    }else{
+      small.textContent = "Cuaderno pedagógico digital";
+    }
+  }
+}
+
+/* ==== UTILIDADES ==== */
+function normalizarFecha(str){
+  return str.trim().replace(/[^0-9]/g,"");
+}
+function generarId(){
+  return "id_"+Math.random().toString(36).substr(2,9);
+}
+function handleImageUpload(input,callback){
+  const file = input.files[0];
+  if(!file) return;
+  const r = new FileReader();
+  r.onload = e => callback(e.target.result);
+  r.readAsDataURL(file);
+}
+function docentesPuedenElegirCurso(){
+  return data.config && data.config.permiteCambioCursoDocente;
+}
+function ordenarEstudiantes(curso){
+  if(!curso || !curso.estudiantes) return;
+  curso.estudiantes.sort((a,b)=>{
+    const apA = (a.apellidos||"").toLowerCase();
+    const apB = (b.apellidos||"").toLowerCase();
+    if(apA<apB) return -1;
+    if(apA>apB) return 1;
+    const nomA = (a.nombres||"").toLowerCase();
+    const nomB = (b.nombres||"").toLowerCase();
+    if(nomA<nomB) return -1;
+    if(nomA>nomB) return 1;
+    return 0;
+  });
+}
+function crearSelectCursoHTML(){
+  if(!currentUser) return "";
+  const orden = ["1A","1B","2A","2B","3A","3B","4A","4B","5A","5B","6A","6B"];
+  const disabled = (currentUser.rol==="docente" && !docentesPuedenElegirCurso());
+  let html = '<label>Curso</label><select id="selectCurso" '+(disabled?'disabled':'')+' onchange="cambiarCurso()">';
+  orden.forEach(id=>{
+    const texto = id[0]+"º de Primaria "+(id[1]==="A"?"A":"B");
+    const sel = (currentUser.cursoId===id)?'selected':'';
+    html += `<option value="${id}" ${sel}>${texto}</option>`;
+  });
+  html += '</select>';
+  return html;
+}
+function cambiarCurso(){
+  const sel = document.getElementById("selectCurso");
+  if(!sel) return;
+
+  if(currentUser.rol==="docente" && !docentesPuedenElegirCurso()){
+    return;
+  }
+
+  currentUser.cursoId = sel.value;
+
+  if(currentUser.rol==="docente"){
+    if(!data.docentesCursos) data.docentesCursos={};
+    data.docentesCursos[currentUser.ci] = sel.value;
+    localStorage.setItem("miAulaVirtual",JSON.stringify(data));
+  }
+
+  if(currentSection){
+    showSection(currentSection);
+  }else{
+    showSection("estudiantes");
+  }
+}
+function getCursoSeleccionado(){
+  if(!currentUser.cursoId) currentUser.cursoId="2A";
+  return data.cursos[currentUser.cursoId];
+}
+
+/* ==== LOGIN ==== */
+function doLogin(ev){
+  ev.preventDefault();
+  const ci = document.getElementById("loginCi").value.trim();
+  const fecha = normalizarFecha(document.getElementById("loginFecha").value);
+
+  // Director
+  if(ci===DIRECTOR.ci && fecha===DIRECTOR.fecha){
+    currentUser = {rol:"director",cursoId:"2A",estudianteId:null,nombre:"Director/a",ci:ci};
+    abrirPanel();
+    return;
+  }
+  // Docentes
+  for(const d of DOCENTES){
+    if(ci===d.ci && fecha===d.fecha){
+      const guardado = data.docentesCursos && data.docentesCursos[d.ci];
+      currentUser = {
+        rol:"docente",
+        cursoId: guardado || d.cursoId,
+        estudianteId:null,
+        nombre:d.nombre,
+        ci:d.ci
+      };
+      abrirPanel();
+      return;
+    }
+  }
+  // Estudiantes
+  for(const cursoId in data.cursos){
+    const curso = data.cursos[cursoId];
+    for(const e of curso.estudiantes){
+      if(e.ci===ci && normalizarFecha(e.fechaNac)===fecha){
+        currentUser = {
+          rol:"estudiante",
+          cursoId,
+          estudianteId:e.id,
+          nombre:e.nombres,
+          ci:e.ci
+        };
+        abrirPanel();
+        return;
+      }
+    }
+  }
+  alert("❌ Datos no encontrados. Verifica CI y fecha.");
+}
+
+function abrirPanel(){
+  document.getElementById("loginScreen").style.display="none";
+  document.getElementById("panel").style.display="block";
+  document.getElementById("mainHeader").style.display="flex";
+  updateHeaderTitleUE();
+
+  const btnGuardar = document.getElementById("btnGuardar");
+  if(currentUser.rol==="estudiante"){
+    btnGuardar.style.display="none";
+    document.getElementById("headerSubtitle").textContent="Cuenta estudiante – solo lectura";
+  }else if(currentUser.rol==="director"){
+    btnGuardar.style.display="inline-block";
+    // subtítulo lo maneja updateHeaderTitleUE
+  }else{
+    btnGuardar.style.display="inline-block";
+    document.getElementById("headerSubtitle").textContent="Modo maestro/a – curso asignado según configuración del director";
+  }
+
+  buildSidebar();
+  if(currentUser.rol==="estudiante"){
+    showSection("alumDatos");
+  }else{
+    showSection("estudiantes");
+  }
+}
+
+function logout(){
+  currentUser = null;
+  currentSection = "";
+  document.getElementById("panel").style.display="none";
+  document.getElementById("mainHeader").style.display="none";
+  document.getElementById("loginScreen").style.display="block";
+  refreshLoginSubtitle();
+}
+
+/* ==== SIDEBAR ==== */
+function buildSidebar(){
+  const sb = document.getElementById("sidebar");
+  if(currentUser.rol==="estudiante"){
+    sb.innerHTML = `
+      <h3>Mi cuenta</h3>
+      <button class="menu-btn" data-section="alumDatos" onclick="showSection('alumDatos')">Datos del estudiante</button>
+      <button class="menu-btn" data-section="alumNotas" onclick="showSection('alumNotas')">Cuaderno de notas</button>
+      <button class="menu-btn" data-section="alumAsis" onclick="showSection('alumAsis')">Asistencia</button>
+      <button class="menu-btn" data-section="alumTrab" onclick="showSection('alumTrab')">Mis trabajos</button>
+      <button class="menu-btn" data-section="alumMaterial" onclick="showSection('alumMaterial')">Material de estudio</button>
+      <button class="menu-btn" data-section="alumComu" onclick="showSection('alumComu')">Mensajes</button>
+    `;
+  }else{
+    sb.innerHTML = `
+      <h3>Gestión del curso</h3>
+      <button class="menu-btn" data-section="estudiantes" onclick="showSection('estudiantes')">Estudiantes</button>
+      <button class="menu-btn" data-section="ue" onclick="showSection('ue')">Datos U.E.</button>
+      <button class="menu-btn" data-section="asisDia" onclick="showSection('asisDia')">Asistencia semanal</button>
+      <button class="menu-btn" data-section="asisMen" onclick="showSection('asisMen')">Asistencia mensual</button>
+      <button class="menu-btn" data-section="notas" onclick="showSection('notas')">Cuaderno de notas</button>
+      <button class="menu-btn" data-section="trabInd" onclick="showSection('trabInd')">Trabajos individuales</button>
+      <button class="menu-btn" data-section="trabGru" onclick="showSection('trabGru')">Trabajos grupales</button>
+      <button class="menu-btn" data-section="material" onclick="showSection('material')">Material de estudio</button>
+      <button class="menu-btn" data-section="comu" onclick="showSection('comu')">Comunicación</button>
+    `;
+  }
+}
+
+/* ==== NAVEGACIÓN ==== */
+function showSection(sectionId){
+  currentSection = sectionId;
+  const sb = document.getElementById("sidebar");
+  sb.querySelectorAll(".menu-btn").forEach(btn=>{
+    btn.classList.toggle("active",btn.dataset.section===sectionId);
+  });
+
+  if(currentUser.rol==="estudiante"){
+    if(sectionId==="alumDatos") renderVistaAlumnoDatos();
+    else if(sectionId==="alumNotas") renderVistaAlumnoNotas();
+    else if(sectionId==="alumAsis") renderVistaAlumnoAsistencia();
+    else if(sectionId==="alumTrab") renderVistaAlumnoTrabajos();
+    else if(sectionId==="alumMaterial") renderVistaAlumnoMaterial();
+    else if(sectionId==="alumComu") renderVistaAlumnoComunicacion();
+    return;
+  }
+
+  if(sectionId==="estudiantes") renderSeccionEstudiantes();
+  else if(sectionId==="ue") renderSeccionUE();
+  else if(sectionId==="asisDia") renderSeccionAsisDia();
+  else if(sectionId==="asisMen") renderSeccionAsisMen();
+  else if(sectionId==="notas") renderSeccionNotas();
+  else if(sectionId==="trabInd") renderSeccionTrabInd();
+  else if(sectionId==="trabGru") renderSeccionTrabGru();
+  else if(sectionId==="material") renderSeccionMaterial();
+  else if(sectionId==="comu") renderSeccionComunicacion();
+}
+
+/* ==== SECCIÓN ESTUDIANTES ==== */
+function renderSeccionEstudiantes(){
+  const content = document.getElementById("content");
+  const curso = getCursoSeleccionado();
+  ordenarEstudiantes(curso);
+
+  let html = `
+    <h2 class="section-title">Estudiantes</h2>
+    <p class="subtitle">Registra a tus estudiantes. Ellos no podrán editar nada.</p>
+    <div class="card">
+      <h3>Curso</h3>
+      ${crearSelectCursoHTML()}
+      <p class="subtitle" style="margin-top:4px;">
+        ${currentUser.rol==="docente"
+          ? (docentesPuedenElegirCurso()
+              ? "El director ha habilitado la opción de APERTURA para que puedas escoger tu curso."
+              : "El director ha cerrado la APERTURA. Solo puedes trabajar en el curso asignado.")
+          : "Como director puedes cambiar de curso libremente."}
+      </p>
+    </div>
+    <div class="card">
+      <h3>Agregar / editar estudiante</h3>
+      <div class="card-grid">
+        <div>
+          <label>Nombres</label>
+          <input id="estNom">
+          <label>Apellidos</label>
+          <input id="estApe">
+          <label>Carnet de identidad</label>
+          <input id="estCi">
+          <label>Fecha de nacimiento</label>
+          <input id="estFecha" placeholder="dd/mm/aaaa o ddmmaaaa">
+        </div>
+        <div>
+          <label>Foto del estudiante</label>
+          <input type="file" accept="image/*"
+                 onchange="handleImageUpload(this,(img)=>{document.getElementById('previewEstFoto').src=img;document.getElementById('previewEstFoto').dataset.src=img;})">
+          <div class="avatar" style="margin-top:6px;">
+            <img id="previewEstFoto" data-src="" alt="Foto">
+          </div>
+          <button class="small" id="btnAgregarEst" type="button" onclick="agregarEstudiante()">Agregar estudiante</button>
+          <button class="small danger" type="button" onclick="cancelarEdicionEstudiante()">Cancelar</button>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Lista de estudiantes (${curso.estudiantes.length})</h3>
+      <table>
+        <tr><th>#</th><th>Apellidos y nombres</th><th>CI</th><th>Fecha nac.</th><th>Acciones</th></tr>`;
+  curso.estudiantes.forEach((e,i)=>{
+    html += `<tr>
+      <td>${i+1}</td>
+      <td style="text-align:left">${e.apellidos} ${e.nombres}</td>
+      <td>${e.ci}</td>
+      <td>${e.fechaNac}</td>
+      <td>
+        <button class="small" type="button" onclick="iniciarEdicionEstudiante('${e.id}')">Editar</button>
+        <button class="small danger" type="button" onclick="eliminarEstudiante('${e.id}')">Quitar</button>
+      </td>
+    </tr>`;
+  });
+  html += `</table>
+    </div>
+  `;
+  content.innerHTML = html;
+}
+
+function limpiarFormularioEst(){
+  const nom = document.getElementById("estNom");
+  const ape = document.getElementById("estApe");
+  const ci = document.getElementById("estCi");
+  const fecha = document.getElementById("estFecha");
+  const foto = document.getElementById("previewEstFoto");
+  if(nom) nom.value="";
+  if(ape) ape.value="";
+  if(ci) ci.value="";
+  if(fecha) fecha.value="";
+  if(foto){ foto.src=""; foto.dataset.src=""; }
+}
+
+function agregarEstudiante(){
+  const curso = getCursoSeleccionado();
+  const nom = document.getElementById("estNom").value.trim();
+  const ape = document.getElementById("estApe").value.trim();
+  const ci = document.getElementById("estCi").value.trim();
+  const fecha = document.getElementById("estFecha").value.trim();
+  const foto = document.getElementById("previewEstFoto").dataset.src || null;
+  if(!nom || !ape || !ci || !fecha){
+    alert("Completa nombres, apellidos, CI y fecha.");
+    return;
+  }
+  if(curso.estudiantes.some(e=>e.ci===ci)){
+    alert("Ya existe un estudiante con ese CI en este curso.");
+    return;
+  }
+  curso.estudiantes.push({id:generarId(),nombres:nom,apellidos:ape,ci,fechaNac:fecha,foto});
+  ordenarEstudiantes(curso);
+  saveAll();
+  estEditandoId = null;
+  limpiarFormularioEst();
+  const btn = document.getElementById("btnAgregarEst");
+  if(btn){
+    btn.textContent = "Agregar estudiante";
+    btn.onclick = agregarEstudiante;
+  }
+  renderSeccionEstudiantes();
+}
+
+function iniciarEdicionEstudiante(id){
+  const curso = getCursoSeleccionado();
+  ordenarEstudiantes(curso);
+  const e = curso.estudiantes.find(x=>x.id===id);
+  if(!e) return;
+  estEditandoId = id;
+  document.getElementById("estNom").value = e.nombres;
+  document.getElementById("estApe").value = e.apellidos;
+  document.getElementById("estCi").value = e.ci;
+  document.getElementById("estFecha").value = e.fechaNac;
+  const img = document.getElementById("previewEstFoto");
+  if(img){
+    img.src = e.foto || "";
+    img.dataset.src = e.foto || "";
+  }
+  const btn = document.getElementById("btnAgregarEst");
+  if(btn){
+    btn.textContent = "Guardar cambios";
+    btn.onclick = guardarEdicionEstudiante;
+  }
+}
+
+function guardarEdicionEstudiante(){
+  const curso = getCursoSeleccionado();
+  if(!estEditandoId){
+    agregarEstudiante();
+    return;
+  }
+  const nom = document.getElementById("estNom").value.trim();
+  const ape = document.getElementById("estApe").value.trim();
+  const ci = document.getElementById("estCi").value.trim();
+  const fecha = document.getElementById("estFecha").value.trim();
+  const foto = document.getElementById("previewEstFoto").dataset.src || null;
+  if(!nom || !ape || !ci || !fecha){
+    alert("Completa nombres, apellidos, CI y fecha.");
+    return;
+  }
+  const est = curso.estudiantes.find(e=>e.id===estEditandoId);
+  if(!est) return;
+  est.nombres = nom;
+  est.apellidos = ape;
+  est.ci = ci;
+  est.fechaNac = fecha;
+  est.foto = foto;
+  ordenarEstudiantes(curso);
+  saveAll();
+  estEditandoId = null;
+  limpiarFormularioEst();
+  const btn = document.getElementById("btnAgregarEst");
+  if(btn){
+    btn.textContent = "Agregar estudiante";
+    btn.onclick = agregarEstudiante;
+  }
+  renderSeccionEstudiantes();
+}
+
+function cancelarEdicionEstudiante(){
+  estEditandoId = null;
+  limpiarFormularioEst();
+  const btn = document.getElementById("btnAgregarEst");
+  if(btn){
+    btn.textContent = "Agregar estudiante";
+    btn.onclick = agregarEstudiante;
+  }
+}
+
+function eliminarEstudiante(id){
+  const curso = getCursoSeleccionado();
+  if(!confirm("¿Quitar al estudiante del curso?")) return;
+  const idx = curso.estudiantes.findIndex(e=>e.id===id);
+  if(idx>=0){
+    curso.estudiantes.splice(idx,1);
+    ordenarEstudiantes(curso);
+    saveAll();
+    renderSeccionEstudiantes();
+  }
+}
+
+/* ==== DATOS U.E. + CONFIG DOCENTES/APERTURA ==== */
+function crearFormularioUE(editable){
+  const ue = data.ue;
+  const dis = editable ? "" : "disabled";
+  return `
+    <div class="card-grid">
+      <div>
+        <label>Unidad Educativa</label>
+        <input id="ueNombre" value="${ue.unidadEducativa||""}" ${dis}>
+        <label>Distrito</label>
+        <input id="ueDistrito" value="${ue.distrito||""}" ${dis}>
+        <label>Subsistema</label>
+        <input id="ueSubsistema" value="${ue.subsistema||""}" ${dis}>
+        <label>PSP</label>
+        <input id="uePSP" value="${ue.psp||""}" ${dis}>
+        <label>PCPyA</label>
+        <input id="uePCPYA" value="${ue.pcpya||""}" ${dis}>
+      </div>
+      <div>
+        <label>Código CIE</label>
+        <input id="ueCie" value="${ue.codigoCie||""}" ${dis}>
+        <label>Gestión</label>
+        <input id="ueGestion" value="${ue.gestion||""}" ${dis}>
+        <label>Escudo / foto de la U.E.</label>
+        ${editable?`<input type="file" accept="image/*"
+                 onchange="handleImageUpload(this,(img)=>{document.getElementById('logoUE').src=img;document.getElementById('logoUE').dataset.src=img;})">`:""}
+        <div class="avatar" style="margin-top:6px;">
+          <img id="logoUE" data-src="${ue.logo||""}" src="${ue.logo||""}" alt="Logo U.E.">
+        </div>
+        ${editable?`<button class="small" onclick="guardarUE()">Guardar datos U.E.</button>`:""}
+      </div>
+    </div>
+  `;
+}
+function renderSeccionUE(){
+  const editable = currentUser.rol==="director";
+  const puede = docentesPuedenElegirCurso();
+  const content = document.getElementById("content");
+  let html = `
+    <h2 class="section-title">Datos de la Unidad Educativa</h2>
+    <p class="subtitle">El director puede editar. Los demás solo visualizan.</p>
+    <div class="card">${crearFormularioUE(editable)}</div>
+    <div class="card">
+      <h3>Configuración para docentes (APERTURA de cambio de curso)</h3>
+  `;
+  if(editable){
+    html += `
+      <p class="subtitle">
+        Estado actual: <strong>${puede?"APERTURA ABIERTA: los docentes pueden cambiar temporalmente de curso":"APERTURA CERRADA: los docentes se quedan en su curso asignado"}</strong>.
+      </p>
+      <button class="small" type="button" onclick="abrirAperturaCursos()">🔓 Abrir APERTURA (permitir que los docentes cambien de curso)</button>
+      <button class="small danger" type="button" onclick="cerrarAperturaCursos()">🔒 Cerrar APERTURA (bloquear cambios de curso)</button>
+      <p class="subtitle" style="margin-top:6px;">
+        Sugerencia: al inicio de año escolar, abre la APERTURA para que los docentes actualicen su curso (por ejemplo, de 1º a 2º).
+        Cuando terminen, cierra la APERTURA para que ya no puedan cambiarse solos.
+      </p>
+    `;
+  }else{
+    html += `
+      <p class="subtitle">
+        Estado actual: <strong>${puede?"El director abrió la APERTURA: puedes escoger tu curso.":"El director cerró la APERTURA: no puedes cambiar de curso."}</strong>
+      </p>
+    `;
+  }
+  html += `</div>`;
+  content.innerHTML = html;
+}
+function guardarUE(){
+  if(currentUser.rol!=="director"){
+    alert("Solo el director puede editar estos datos.");
+    return;
+  }
+  const ue = data.ue;
+  ue.unidadEducativa = document.getElementById("ueNombre").value.trim();
+  ue.distrito = document.getElementById("ueDistrito").value.trim();
+  ue.subsistema = document.getElementById("ueSubsistema").value.trim();
+  ue.psp = document.getElementById("uePSP").value.trim();
+  ue.pcpya = document.getElementById("uePCPYA").value.trim();
+  ue.codigoCie = document.getElementById("ueCie").value.trim();
+  ue.gestion = document.getElementById("ueGestion").value.trim();
+  const logo = document.getElementById("logoUE").dataset.src;
+  if(logo) ue.logo = logo;
+  saveAll();
+  refreshLoginSubtitle();
+  updateHeaderTitleUE();
+  alert("✅ Datos de la U.E. guardados.");
+}
+function abrirAperturaCursos(){
+  if(currentUser.rol!=="director") return;
+  if(!data.config) data.config={permiteCambioCursoDocente:false};
+  data.config.permiteCambioCursoDocente = true;
+  saveAll();
+  alert("✅ APERTURA ACTIVADA. Los docentes ahora pueden cambiar de curso.");
+  renderSeccionUE();
+}
+function cerrarAperturaCursos(){
+  if(currentUser.rol!=="director") return;
+  if(!data.config) data.config={permiteCambioCursoDocente:false};
+  data.config.permiteCambioCursoDocente = false;
+  saveAll();
+  alert("🔒 APERTURA CERRADA. Los docentes ya no pueden cambiar de curso.");
+  renderSeccionUE();
+}
+
+/* ==== ASISTENCIA SEMANAL ==== */
+function renderSeccionAsisDia(){
+  const content = document.getElementById("content");
+  const curso = getCursoSeleccionado();
+  ordenarEstudiantes(curso);
+  const hoy = new Date().toISOString().substring(0,10);
+
+  let html = `
+    <h2 class="section-title">Asistencia semanal</h2>
+    <p class="subtitle">Registra la asistencia día por día (de lunes a viernes). Luego se resumirá en la asistencia mensual.</p>
+    <div class="card">
+      <h3>Curso</h3>
+      ${crearSelectCursoHTML()}
+    </div>
+    <div class="card">
+      <h3>Registro de asistencia del día</h3>
+      <p style="font-size:11px;margin-bottom:6px;">1) Elige la fecha  2) Marca Asistió/Falta/Licencia  3) Pulsa "Guardar asistencia del día".</p>
+      <div class="card-grid">
+        <div>
+          <label>Fecha de asistencia</label>
+          <input type="date" id="asisFecha" value="${hoy}">
+        </div>
+        <div style="align-self:end;">
+          <button class="small" onclick="guardarAsistenciaDia()">Guardar asistencia del día</button>
+        </div>
+      </div>
+      <table>
+        <tr><th>Estudiante</th><th>CI</th><th>Estado</th></tr>`;
+  curso.estudiantes.forEach(e=>{
+    html += `
+      <tr data-est="${e.id}">
+        <td style="text-align:left">${e.apellidos} ${e.nombres}</td>
+        <td>${e.ci}</td>
+        <td>
+          <select>
+            <option value="-">-</option>
+            <option value="A">Asistió</option>
+            <option value="F">Falta</option>
+            <option value="L">Licencia</option>
+          </select>
+        </td>
+      </tr>`;
+  });
+  html += `
+      </table>
+    </div>
+    <div class="card">
+      <h3>Resumen general (todo lo registrado hasta ahora)</h3>
+      <table>
+        <tr><th>Estudiante</th><th>Asistencias</th><th>Faltas</th><th>Licencias</th><th>Total registros</th><th>% Asistencia</th></tr>`;
+  curso.estudiantes.forEach(e=>{
+    const stats = {A:0,F:0,L:0};
+    curso.asistenciaDiaria.forEach(reg=>{
+      if(!reg || !reg.estados) return;
+      const est = reg.estados[e.id];
+      if(est && stats[est]!==undefined) stats[est]++;
+    });
+    const total = stats.A+stats.F+stats.L;
+    const perc = total?Math.round(stats.A*100/total):0;
+    html += `
+      <tr>
+        <td style="text-align:left">${e.apellidos} ${e.nombres}</td>
+        <td>${stats.A}</td><td>${stats.F}</td><td>${stats.L}</td>
+        <td>${total}</td><td>${perc}%</td>
+      </tr>`;
+  });
+  html += `</table></div>`;
+  content.innerHTML = html;
+}
+function guardarAsistenciaDia(){
+  const curso = getCursoSeleccionado();
+  const fecha = document.getElementById("asisFecha").value || new Date().toISOString().substring(0,10);
+  const estados = {};
+  document.querySelectorAll('#content table tr[data-est]').forEach(tr=>{
+    const estId = tr.dataset.est;
+    const val = tr.querySelector("select").value;
+    if(val!=="-") estados[estId]=val;
+  });
+  if(Object.keys(estados).length===0){
+    alert("Marca al menos un estado para algún estudiante.");
+    return;
+  }
+  curso.asistenciaDiaria.push({fecha,estados});
+  saveAll();
+  alert("✅ Asistencia del día guardada.");
+  renderSeccionAsisDia();
+}
+
+/* ==== ASISTENCIA MENSUAL ==== */
+function renderSeccionAsisMen(){
+  const content = document.getElementById("content");
+  const curso = getCursoSeleccionado();
+  ordenarEstudiantes(curso);
+
+  const resumen = {};
+  curso.asistenciaDiaria.forEach(reg=>{
+    if(!reg || !reg.fecha) return;
+    const mes = reg.fecha.substring(0,7);
+    if(!resumen[mes]) resumen[mes]={};
+    for(const estId in reg.estados){
+      if(!resumen[mes][estId]) resumen[mes][estId]={A:0,F:0,L:0};
+      const est = reg.estados[estId];
+      if(est && resumen[mes][estId][est]!==undefined){
+        resumen[mes][estId][est]++;
+      }
+    }
+  });
+
+  let html = `
+    <h2 class="section-title">Asistencia mensual</h2>
+    <p class="subtitle">Resumen automático por mes según la asistencia semanal registrada.</p>
+    <div class="card">
+      <h3>Curso</h3>
+      ${crearSelectCursoHTML()}
+    </div>
+  `;
+
+  const meses = Object.keys(resumen).sort();
+  if(meses.length===0){
+    html += `<div class="card"><em style="font-size:11px;">Aún no hay datos para mostrar.</em></div>`;
+    content.innerHTML = html;
+    return;
+  }
+
+  meses.forEach(mes=>{
+    html += `<div class="card">
+      <h3>Mes: ${mes}</h3>
+      <table>
+        <tr><th>Estudiante</th><th>Asistencias</th><th>Faltas</th><th>Licencias</th><th>% Asistencia</th></tr>`;
+    curso.estudiantes.forEach(e=>{
+      const st = resumen[mes][e.id] || {A:0,F:0,L:0};
+      const total = st.A+st.F+st.L;
+      const perc = total?Math.round(st.A*100/total):0;
+      html += `
+        <tr>
+          <td style="text-align:left">${e.apellidos} ${e.nombres}</td>
+          <td>${st.A}</td><td>${st.F}</td><td>${st.L}</td><td>${perc}%</td>
+        </tr>`;
+    });
+    html += `</table></div>`;
+  });
+
+  content.innerHTML = html;
+}
+
+/* ==== NOTAS ==== */
+function renderSeccionNotas(){
+  const content = document.getElementById("content");
+  let html = `
+    <h2 class="section-title">Cuaderno de notas</h2>
+    <p class="subtitle">Ser (5), Saber (45), Hacer (40), Decidir (5), Autoevaluación (5). Total sobre 100.</p>
+    <div class="card">
+      <h3>Configuración</h3>
+      <div class="card-grid">
+        <div>${crearSelectCursoHTML()}</div>
+        <div>
+          <label>Área</label>
+          <select id="selArea" onchange="renderSeccionNotasCambio()">
+            ${AREAS.map(a=>`<option>${a}</option>`).join("")}
+          </select>
+        </div>
+        <div>
+          <label>Trimestre</label>
+          <select id="selTrim" onchange="renderSeccionNotasCambio()">
+            <option value="1">1er trimestre</option>
+            <option value="2">2do trimestre</option>
+            <option value="3">3er trimestre</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="card" id="tablaNotas"></div>
+  `;
+  content.innerHTML = html;
+  renderSeccionNotasCambio();
+}
+function renderSeccionNotasCambio(){
+  const curso = getCursoSeleccionado();
+  ordenarEstudiantes(curso);
+  const area = document.getElementById("selArea").value;
+  const trim = document.getElementById("selTrim").value;
+  const cont = document.getElementById("tablaNotas");
+  const notasArea = (curso.notas[area] && curso.notas[area][trim]) ? curso.notas[area][trim] : {};
+
+  let html = `
+    <h3>${area} – ${trim}º trimestre</h3>
+    <table>
+      <tr>
+        <th>Estudiante</th>
+        <th>Ser (0-5)</th>
+        <th>Saber (0-45)</th>
+        <th>Hacer (0-40)</th>
+        <th>Decidir (0-5)</th>
+        <th>Autoeval. (0-5)</th>
+        <th>Prom. 0-100</th>
+      </tr>
+  `;
+  curso.estudiantes.forEach(e=>{
+    const n = notasArea[e.id] || {ser:0,saber:0,hacer:0,decidir:0,auto:0};
+    const prom = n.ser+n.saber+n.hacer+n.decidir+n.auto;
+    html += `
+      <tr data-est="${e.id}">
+        <td style="text-align:left">${e.apellidos} ${e.nombres}</td>
+        <td><input value="${n.ser}" style="width:50px"></td>
+        <td><input value="${n.saber}" style="width:50px"></td>
+        <td><input value="${n.hacer}" style="width:50px"></td>
+        <td><input value="${n.decidir}" style="width:50px"></td>
+        <td><input value="${n.auto}" style="width:50px"></td>
+        <td>${prom}</td>
+      </tr>`;
+  });
+  html += `</table>
+    <button class="small" onclick="guardarNotas()">Guardar notas</button>
+  `;
+  cont.innerHTML = html;
+}
+function guardarNotas(){
+  const curso = getCursoSeleccionado();
+  const area = document.getElementById("selArea").value;
+  const trim = document.getElementById("selTrim").value;
+  if(!curso.notas[area]) curso.notas[area]={};
+  if(!curso.notas[area][trim]) curso.notas[area][trim]={};
+  document.querySelectorAll("#tablaNotas table tr[data-est]").forEach(tr=>{
+    const estId = tr.dataset.est;
+    const inps = tr.querySelectorAll("input");
+    const ser = Number(inps[0].value)||0;
+    const saber = Number(inps[1].value)||0;
+    const hacer = Number(inps[2].value)||0;
+    const decidir = Number(inps[3].value)||0;
+    const auto = Number(inps[4].value)||0;
+    curso.notas[area][trim][estId]={ser,saber,hacer,decidir,auto};
+  });
+  saveAll();
+  alert("✅ Notas guardadas.");
+  renderSeccionNotasCambio();
+}
+
+/* ==== TRABAJOS, MATERIALES, COMUNICACIÓN ==== */
+function renderSeccionTrabInd(){
+  const curso = getCursoSeleccionado();
+  ordenarEstudiantes(curso);
+  const content = document.getElementById("content");
+  let html = `
+    <h2 class="section-title">Trabajos individuales</h2>
+    <p class="subtitle">Solo verá el archivo el estudiante correspondiente.</p>
+    <div class="card">
+      <h3>Nuevo trabajo individual</h3>
+      <div class="card-grid">
+        <div>
+          ${crearSelectCursoHTML()}
+          <label>Estudiante</label>
+          <select id="tiEst">
+            ${curso.estudiantes.map(e=>`<option value="${e.id}">${e.apellidos} ${e.nombres}</option>`).join("")}
+          </select>
+          <label>Área</label>
+          <select id="tiArea">${AREAS.map(a=>`<option>${a}</option>`).join("")}</select>
+          <label>Título</label>
+          <input id="tiTitulo">
+        </div>
+        <div>
+          <label>Descripción</label>
+          <textarea id="tiDesc"></textarea>
+          <label>Archivo (solo nombre o link)</label>
+          <input id="tiArchivo">
+          <button class="small" onclick="guardarTrabajoInd()">Agregar trabajo</button>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Trabajos registrados</h3>
+      <table>
+        <tr><th>Fecha</th><th>Estudiante</th><th>Área</th><th>Título</th></tr>`;
+  curso.trabajosInd.forEach(t=>{
+    const e = curso.estudiantes.find(x=>x.id===t.estId);
+    html += `
+      <tr>
+        <td>${t.fecha}</td>
+        <td style="text-align:left">${e? e.apellidos+" "+e.nombres:"-"}</td>
+        <td>${t.area}</td>
+        <td style="text-align:left">${t.titulo}</td>
+      </tr>`;
+  });
+  html += `</table></div>`;
+  content.innerHTML = html;
+}
+function guardarTrabajoInd(){
+  const curso = getCursoSeleccionado();
+  if(!curso.estudiantes.length){alert("No hay estudiantes.");return;}
+  const estId = document.getElementById("tiEst").value;
+  const area = document.getElementById("tiArea").value;
+  const titulo = document.getElementById("tiTitulo").value.trim();
+  const desc = document.getElementById("tiDesc").value.trim();
+  const archivo = document.getElementById("tiArchivo").value.trim();
+  const fecha = new Date().toISOString().substring(0,10);
+  if(!titulo){alert("Pon un título.");return;}
+  curso.trabajosInd.push({id:generarId(),estId,area,titulo,descripcion:desc,archivo,fecha});
+  saveAll();
+  renderSeccionTrabInd();
+}
+
+function renderSeccionTrabGru(){
+  const curso = getCursoSeleccionado();
+  const content = document.getElementById("content");
+  let html = `
+    <h2 class="section-title">Trabajos grupales</h2>
+    <p class="subtitle">Se muestran a todos los estudiantes del curso.</p>
+    <div class="card">
+      <h3>Nuevo trabajo grupal</h3>
+      <div class="card-grid">
+        <div>
+          ${crearSelectCursoHTML()}
+          <label>Área</label>
+          <select id="tgArea">${AREAS.map(a=>`<option>${a}</option>`).join("")}</select>
+          <label>Título del trabajo</label>
+          <input id="tgTitulo">
+        </div>
+        <div>
+          <label>Integrantes / curso</label>
+          <input id="tgIntegrantes" placeholder="Nombres del grupo">
+          <label>Descripción</label>
+          <textarea id="tgDesc"></textarea>
+          <label>Archivo (nombre o link)</label>
+          <input id="tgArchivo">
+          <button class="small" onclick="guardarTrabajoGru()">Agregar trabajo grupal</button>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Trabajos grupales registrados</h3>
+      <table>
+        <tr><th>Fecha</th><th>Área</th><th>Título</th><th>Integrantes</th></tr>`;
+  curso.trabajosGru.forEach(t=>{
+    html += `
+      <tr>
+        <td>${t.fecha}</td>
+        <td>${t.area}</td>
+        <td style="text-align:left">${t.titulo}</td>
+        <td style="text-align:left">${t.integrantes}</td>
+      </tr>`;
+  });
+  html += `</table></div>`;
+  content.innerHTML = html;
+}
+function guardarTrabajoGru(){
+  const curso = getCursoSeleccionado();
+  const area = document.getElementById("tgArea").value;
+  const titulo = document.getElementById("tgTitulo").value.trim();
+  const integrantes = document.getElementById("tgIntegrantes").value.trim();
+  const desc = document.getElementById("tgDesc").value.trim();
+  const archivo = document.getElementById("tgArchivo").value.trim();
+  const fecha = new Date().toISOString().substring(0,10);
+  if(!titulo){alert("Pon un título.");return;}
+  curso.trabajosGru.push({id:generarId(),area,titulo,integrantes,descripcion:desc,archivo,fecha});
+  saveAll();
+  renderSeccionTrabGru();
+}
+
+function renderSeccionMaterial(){
+  const curso = getCursoSeleccionado();
+  const content = document.getElementById("content");
+  let html = `
+    <h2 class="section-title">Material de estudio</h2>
+    <p class="subtitle">Sube enlaces y PDF por área. Los estudiantes los verán organizados.</p>
+    <div class="card">
+      <h3>Nuevo material</h3>
+      <div class="card-grid">
+        <div>
+          ${crearSelectCursoHTML()}
+          <label>Área</label>
+          <select id="matArea">${AREAS.map(a=>`<option>${a}</option>`).join("")}</select>
+          <label>Título</label>
+          <input id="matTitulo">
+        </div>
+        <div>
+          <label>Descripción</label>
+          <textarea id="matDesc"></textarea>
+          <label>Link o referencia</label>
+          <input id="matLink" placeholder="https://... o nombre de archivo">
+          <button class="small" onclick="guardarMaterial()">Agregar material</button>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Material registrado</h3>
+      <table>
+        <tr><th>Área</th><th>Título</th><th>Descripción</th><th>Link</th></tr>`;
+  curso.materiales.forEach(m=>{
+    html += `
+      <tr>
+        <td>${m.area}</td>
+        <td style="text-align:left">${m.titulo}</td>
+        <td style="text-align:left">${m.descripcion}</td>
+        <td style="text-align:left"><a href="${m.link}" target="_blank">${m.link}</a></td>
+      </tr>`;
+  });
+  html += `</table></div>`;
+  content.innerHTML = html;
+}
+function guardarMaterial(){
+  const curso = getCursoSeleccionado();
+  const area = document.getElementById("matArea").value;
+  const titulo = document.getElementById("matTitulo").value.trim();
+  const desc = document.getElementById("matDesc").value.trim();
+  const link = document.getElementById("matLink").value.trim();
+  if(!titulo){alert("Pon un título.");return;}
+  curso.materiales.push({id:generarId(),area,titulo,descripcion:desc,link});
+  saveAll();
+  renderSeccionMaterial();
+}
+
+/* ==== COMUNICACIÓN (DOCENTE/DIRECTOR) ==== */
+function renderSeccionComunicacion(){
+  const curso = getCursoSeleccionado();
+  ordenarEstudiantes(curso);
+  const content = document.getElementById("content");
+
+  let alcanceHtml = "";
+  if(currentUser.rol==="director"){
+    alcanceHtml = `
+      <label>Alcance</label>
+      <select id="msgAlcance">
+        <option value="curso">Solo este curso</option>
+        <option value="todaUE">Toda la Unidad Educativa</option>
+      </select>
+    `;
+  }
+
+  let html = `
+    <h2 class="section-title">Comunicación</h2>
+    <p class="subtitle">Envía avisos al curso, a un estudiante o (solo director) a toda la Unidad Educativa.</p>
+    <div class="card">
+      <h3>Nuevo mensaje</h3>
+      <div class="card-grid">
+        <div>
+          ${crearSelectCursoHTML()}
+          ${alcanceHtml}
+          <label>Tipo de mensaje</label>
+          <select id="msgTipo" onchange="cambiarTipoMsg()">
+            <option value="general">Para todo el curso</option>
+            <option value="individual">Para un estudiante</option>
+          </select>
+          <div id="msgEstDiv" style="margin-top:4px;display:none;">
+            <label>Estudiante</label>
+            <select id="msgEst">
+              ${curso.estudiantes.map(e=>`<option value="${e.id}">${e.apellidos} ${e.nombres}</option>`).join("")}
+            </select>
+          </div>
+        </div>
+        <div>
+          <label>Mensaje</label>
+          <textarea id="msgTexto"></textarea>
+          <button class="small" onclick="guardarMensaje()">Enviar mensaje</button>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Historial de mensajes del curso</h3>
+      <ul style="font-size:11px;list-style:none;padding-left:0;">`;
+  curso.mensajes.slice().reverse().forEach(m=>{
+    const e = curso.estudiantes.find(x=>x.id===m.estId);
+    html += `
+      <li style="margin-bottom:4px;">
+        <span class="pill">${m.fecha}</span>
+        <span class="pill">${
+          m.tipo==="general"
+            ? (m.alcance==="todaUE" ? "Toda U.E." : "Curso completo")
+            : ("Para: "+(e?e.nombres:"estudiante"))
+        }</span>
+        ${m.texto}
+        ${currentUser.rol!=="estudiante"
+          ? `<button class="small danger" type="button" style="margin-left:6px;" onclick="eliminarMensaje('${m.id}')">Quitar</button>`
+          : ""
+        }
+      </li>`;
+  });
+  if(!curso.mensajes.length){
+    html += `<li><em style="font-size:11px;">Aún no hay mensajes.</em></li>`;
+  }
+  html += `</ul></div>`;
+  content.innerHTML = html;
+}
+function cambiarTipoMsg(){
+  const tipo = document.getElementById("msgTipo").value;
+  const div = document.getElementById("msgEstDiv");
+  if(div) div.style.display = tipo==="individual"?"block":"none";
+}
+function guardarMensaje(){
+  const tipo = document.getElementById("msgTipo").value;
+  const texto = document.getElementById("msgTexto").value.trim();
+  if(!texto){alert("Escribe un mensaje.");return;}
+
+  let alcance = "curso";
+  const alcanceEl = document.getElementById("msgAlcance");
+  if(alcanceEl && currentUser.rol==="director"){
+    alcance = alcanceEl.value || "curso";
+  }
+
+  if(alcance==="todaUE" && currentUser.rol==="director"){
+    // mensaje general a todos los cursos de la U.E.
+    for(const idCurso in data.cursos){
+      const cursoX = data.cursos[idCurso];
+      cursoX.mensajes.push({
+        id:generarId(),
+        tipo:"general",
+        estId:null,
+        alcance:"todaUE",
+        fecha:new Date().toLocaleString(),
+        texto
+      });
+    }
+    saveAll();
+    alert("✅ Mensaje enviado a toda la Unidad Educativa.");
+  }else{
+    // mensaje solo al curso actual
+    const curso = getCursoSeleccionado();
+    let estId = null;
+    if(tipo==="individual"){
+      const sel = document.getElementById("msgEst");
+      estId = sel? sel.value : null;
+    }
+    curso.mensajes.push({
+      id:generarId(),
+      tipo,
+      estId,
+      alcance:"curso",
+      fecha:new Date().toLocaleString(),
+      texto
+    });
+    saveAll();
+    alert("✅ Mensaje enviado.");
+  }
+  renderSeccionComunicacion();
+}
+function eliminarMensaje(id){
+  if(currentUser.rol==="estudiante") return;
+  const curso = getCursoSeleccionado();
+  const idx = curso.mensajes.findIndex(m=>m.id===id);
+  if(idx>=0){
+    if(!confirm("¿Quitar este mensaje del historial del curso?")) return;
+    curso.mensajes.splice(idx,1);
+    saveAll();
+    renderSeccionComunicacion();
+  }
+}
+
+/* ==== VISTAS SOLO ESTUDIANTE ==== */
+function getAlumnoBase(){
+  const curso = data.cursos[currentUser.cursoId];
+  if(!curso) return null;
+  ordenarEstudiantes(curso);
+  const est = curso.estudiantes.find(e=>e.id===currentUser.estudianteId);
+  if(!est) return null;
+  const ue = data.ue;
+  const mensajes = curso.mensajes.filter(m=>m.tipo==="general" || m.estId===est.id);
+  const ultimoMensaje = mensajes.length?mensajes[mensajes.length-1].texto:"Aún no hay mensajes del maestro/a.";
+
+  const resumenTrim = {};
+  const detalle = [];
+  AREAS.forEach(area=>{
+    const notasArea = curso.notas[area] || {};
+    TRIMESTRES.forEach(t=>{
+      const obj = notasArea[t] && notasArea[t][est.id];
+      if(!obj) return;
+      if(!resumenTrim[t]) resumenTrim[t]={ser:0,saber:0,hacer:0,decidir:0,auto:0};
+      resumenTrim[t].ser+=obj.ser;
+      resumenTrim[t].saber+=obj.saber;
+      resumenTrim[t].hacer+=obj.hacer;
+      resumenTrim[t].decidir+=obj.decidir;
+      resumenTrim[t].auto+=obj.auto;
+      detalle.push({area,trim:t,ser:obj.ser,saber:obj.saber,hacer:obj.hacer,decidir:obj.decidir,auto:obj.auto});
+    });
+  });
+
+  const registrosAsis = [];
+  const statsAsis = {A:0,F:0,L:0};
+  curso.asistenciaDiaria.forEach(reg=>{
+    if(!reg || !reg.estados) return;
+    const estado = reg.estados[est.id];
+    if(estado){
+      registrosAsis.push({fecha:reg.fecha,estado});
+      if(statsAsis[estado]!==undefined) statsAsis[estado]++;
+    }
+  });
+  const totalReg = statsAsis.A+statsAsis.F+statsAsis.L;
+  const percAsis = totalReg?Math.round(statsAsis.A*100/totalReg):0;
+
+  const trabInd = curso.trabajosInd.filter(t=>t.estId===est.id);
+  const trabGru = curso.trabajosGru;
+  const materiales = curso.materiales;
+  const mensajesOrdenados = mensajes.slice().reverse();
+
+  return {curso,est,ue,ultimoMensaje,resumenTrim,detalle,
+          registrosAsis,statsAsis,totalReg,percAsis,
+          trabInd,trabGru,materiales,mensajesOrdenados};
+}
+
+function renderVistaAlumnoDatos(){
+  const base = getAlumnoBase();
+  const content = document.getElementById("content");
+  if(!base){
+    content.innerHTML="<div class='card'><em>No se encontró la cuenta del estudiante.</em></div>";
+    return;
+  }
+  const {est,ue,ultimoMensaje} = base;
+  content.innerHTML = `
+    <div class="profile-header">
+      CUENTA ESTUDIANTE<br>
+      <strong>${est.nombres} ${est.apellidos}</strong> – ${est.ci}
+    </div>
+    <div class="profile-body">
+      <table>
+        <tr><th style="text-align:left;">Unidad Educativa:</th><td style="text-align:left;">${ue.unidadEducativa||"-"}</td></tr>
+        <tr><th style="text-align:left;">Curso:</th><td style="text-align:left;">${currentUser.cursoId} de Primaria</td></tr>
+        <tr><th style="text-align:left;">Nombres:</th><td style="text-align:left;">${est.nombres}</td></tr>
+        <tr><th style="text-align:left;">Apellidos:</th><td style="text-align:left;">${est.apellidos}</td></tr>
+        <tr><th style="text-align:left;">Carnet de identidad:</th><td style="text-align:left;">${est.ci}</td></tr>
+        <tr><th style="text-align:left;">Fecha de nacimiento:</th><td style="text-align:left;">${est.fechaNac}</td></tr>
+        <tr><th style="text-align:left;">Gestión:</th><td style="text-align:left;">${ue.gestion||"-"}</td></tr>
+        <tr><th style="text-align:left;">Cuenta:</th><td style="text-align:left;">ESTUDIANTE DE PRIMARIA</td></tr>
+      </table>
+      <p style="font-size:11px;margin-top:8px;"><strong>Mensaje del maestro/a:</strong> ${ultimoMensaje}</p>
+    </div>
+    <div class="card" style="margin-top:10px;">
+      <h3>Datos de la Unidad Educativa</h3>
+      <table>
+        <tr><th style="text-align:left;">Unidad Educativa:</th><td style="text-align:left;">${ue.unidadEducativa||"-"}</td></tr>
+        <tr><th style="text-align:left;">Distrito:</th><td style="text-align:left;">${ue.distrito||"-"}</td></tr>
+        <tr><th style="text-align:left;">Subsistema:</th><td style="text-align:left;">${ue.subsistema||"-"}</td></tr>
+        <tr><th style="text-align:left;">PSP:</th><td style="text-align:left;">${ue.psp||"-"}</td></tr>
+        <tr><th style="text-align:left;">PCPyA:</th><td style="text-align:left;">${ue.pcpya||"-"}</td></tr>
+        <tr><th style="text-align:left;">Código CIE:</th><td style="text-align:left;">${ue.codigoCie||"-"}</td></tr>
+        <tr><th style="text-align:left;">Gestión:</th><td style="text-align:left;">${ue.gestion||"-"}</td></tr>
+      </table>
+    </div>
+  `;
+}
+
+/* ==== NOTAS VISTA ESTUDIANTE (con filtros) ==== */
+function renderVistaAlumnoNotas(){
+  const base = getAlumnoBase();
+  const content = document.getElementById("content");
+  if(!base){
+    content.innerHTML="<div class='card'><em>No se encontró la cuenta del estudiante.</em></div>";
+    return;
+  }
+  const {resumenTrim,detalle} = base;
+
+  if(!filtroNotasAreaAlumno) filtroNotasAreaAlumno = "todos";
+  if(!filtroNotasTrimAlumno) filtroNotasTrimAlumno = "todos";
+
+  const nombresTrim = {"1":"PRIMER TRIMESTRE","2":"SEGUNDO TRIMESTRE","3":"TERCER TRIMESTRE"};
+
+  let html = `
+    <h2 class="section-title">Avance Pedagógico</h2>
+    <p class="subtitle">Puedes ver tus notas por área y por trimestre.</p>
+
+    <div class="card">
+      <h3>Filtros</h3>
+      <div class="card-grid">
+        <div>
+          <label>Área</label>
+          <select id="filtroAreaNotasAlum" onchange="cambiarFiltroNotasAlumno()">
+            <option value="todos">Todas las áreas</option>
+            ${AREAS.map(a=>`<option value="${a}" ${filtroNotasAreaAlumno===a?"selected":""}>${a}</option>`).join("")}
+          </select>
+        </div>
+        <div>
+          <label>Trimestre</label>
+          <select id="filtroTrimNotasAlum" onchange="cambiarFiltroNotasAlumno()">
+            <option value="todos" ${filtroNotasTrimAlumno==="todos"?"selected":""}>Todos</option>
+            <option value="1" ${filtroNotasTrimAlumno==="1"?"selected":""}>1er trimestre</option>
+            <option value="2" ${filtroNotasTrimAlumno==="2"?"selected":""}>2do trimestre</option>
+            <option value="3" ${filtroNotasTrimAlumno==="3"?"selected":""}>3er trimestre</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  `;
+
+  TRIMESTRES.forEach(t=>{
+    if(filtroNotasTrimAlumno!=="todos" && filtroNotasTrimAlumno!==t) return;
+    const r = resumenTrim[t];
+    if(!r) return;
+    const total = r.ser+r.saber+r.hacer+r.decidir+r.auto;
+    const estado = total>=51? "APROBADO":"REPROBADO";
+    html += `
+      <div class="card">
+        <h3 style="text-align:center;">${nombresTrim[t]}</h3>
+        <table>
+          <tr><th>Nro</th><th>Criterio</th><th>Puntaje</th><th>Ponderación</th></tr>
+          <tr><td>1.</td><td>Total Saber (45%)</td><td>${r.saber}</td><td>45</td></tr>
+          <tr><td>2.</td><td>Total Hacer (40%)</td><td>${r.hacer}</td><td>40</td></tr>
+          <tr><td>3.</td><td>Total Ser (5%)</td><td>${r.ser}</td><td>5</td></tr>
+          <tr><td>4.</td><td>Total Decidir (5%)</td><td>${r.decidir}</td><td>5</td></tr>
+          <tr><td>5.</td><td>Autoevaluación (5%)</td><td>${r.auto}</td><td>5</td></tr>
+          <tr><td colspan="2" style="text-align:right;"><strong>Nota Trimestral 100%</strong></td><td colspan="2"><strong>${total}</strong></td></tr>
+        </table>
+        <div class="${estado==='APROBADO'?'status-aprobado':'status-reprobado'}">${estado}</div>
+      </div>
+    `;
+  });
+  if(!Object.keys(resumenTrim).length){
+    html += `<div class="card"><em style="font-size:11px;">Aún no hay notas registradas.</em></div>`;
+  }
+
+  html += `
+    <div class="card">
+      <h3>Detalle de notas por área</h3>
+      <table>
+        <tr>
+          <th>Nro</th><th>Área</th><th>Trimestre</th>
+          <th>Ser</th><th>Saber</th><th>Hacer</th><th>Decidir</th><th>Autoeval.</th><th>Promedio</th>
+        </tr>`;
+
+  let contador = 0;
+  detalle.forEach(d=>{
+    if(filtroNotasAreaAlumno!=="todos" && d.area!==filtroNotasAreaAlumno) return;
+    if(filtroNotasTrimAlumno!=="todos" && d.trim!==filtroNotasTrimAlumno) return;
+    const prom = d.ser+d.saber+d.hacer+d.decidir+d.auto;
+    contador++;
+    html += `
+        <tr>
+          <td>${contador}</td>
+          <td>${d.area}</td>
+          <td>${d.trim}</td>
+          <td>${d.ser}</td><td>${d.saber}</td><td>${d.hacer}</td><td>${d.decidir}</td><td>${d.auto}</td><td>${prom}</td>
+        </tr>`;
+  });
+
+  html += `</table>
+      ${contador===0? "<em style='font-size:11px;'>Sin registros para los filtros seleccionados.</em>":""}
+    </div>
+  `;
+  content.innerHTML = html;
+}
+
+function cambiarFiltroNotasAlumno(){
+  const selArea = document.getElementById("filtroAreaNotasAlum");
+  const selTrim = document.getElementById("filtroTrimNotasAlum");
+  if(selArea) filtroNotasAreaAlumno = selArea.value || "todos";
+  if(selTrim) filtroNotasTrimAlumno = selTrim.value || "todos";
+  renderVistaAlumnoNotas();
+}
+
+/* ==== ASISTENCIA VISTA ESTUDIANTE ==== */
+function renderVistaAlumnoAsistencia(){
+  const base = getAlumnoBase();
+  const content = document.getElementById("content");
+  if(!base){
+    content.innerHTML="<div class='card'><em>No se encontró la cuenta del estudiante.</em></div>";
+    return;
+  }
+  const {registrosAsis,statsAsis,totalReg,percAsis} = base;
+  let html = `
+    <h2 class="section-title">Asistencia del estudiante</h2>
+    <p class="subtitle">Resumen y detalle de los registros guardados por el maestro/a.</p>
+    <div class="card">
+      <h3>Resumen general</h3>
+      <table>
+        <tr><th>Asistencias</th><th>Faltas</th><th>Licencias</th><th>Total registros</th><th>% Asistencia</th></tr>
+        <tr>
+          <td>${statsAsis.A}</td><td>${statsAsis.F}</td><td>${statsAsis.L}</td>
+          <td>${totalReg}</td><td>${percAsis}%</td>
+        </tr>
+      </table>
+    </div>
+    <div class="card">
+      <h3>Detalle día por día</h3>
+      <table>
+        <tr><th>Fecha</th><th>Estado</th></tr>`;
+  registrosAsis.forEach(r=>{
+    const txt = r.estado==="A"?"Asistió":r.estado==="F"?"Falta":"Licencia";
+    html += `<tr><td>${r.fecha}</td><td>${txt}</td></tr>`;
+  });
+  html += `</table>
+      ${registrosAsis.length===0? "<em style='font-size:11px;'>Aún no hay registros.</em>":""}
+    </div>
+  `;
+  content.innerHTML = html;
+}
+
+/* ==== TRABAJOS VISTA ESTUDIANTE ==== */
+function renderVistaAlumnoTrabajos(){
+  const base = getAlumnoBase();
+  const content = document.getElementById("content");
+  if(!base){
+    content.innerHTML="<div class='card'><em>No se encontró la cuenta del estudiante.</em></div>";
+    return;
+  }
+  const {trabInd,trabGru} = base;
+  let html = `
+    <h2 class="section-title">Mis trabajos</h2>
+    <p class="subtitle">Trabajos individuales y grupales registrados en el curso.</p>
+    <div class="card">
+      <h3>Trabajos individuales</h3>
+      <table>
+        <tr><th>Fecha</th><th>Área</th><th>Título</th><th>Descripción</th></tr>`;
+  trabInd.forEach(t=>{
+    html += `<tr>
+      <td>${t.fecha}</td>
+      <td>${t.area}</td>
+      <td style="text-align:left">${t.titulo}</td>
+      <td style="text-align:left">${t.descripcion}</td>
+    </tr>`;
+  });
+  html += `</table>
+      ${trabInd.length===0? "<em style='font-size:11px;'>No hay trabajos individuales.</em>":""}
+    </div>
+    <div class="card">
+      <h3>Trabajos grupales del curso</h3>
+      <table>
+        <tr><th>Fecha</th><th>Área</th><th>Título</th><th>Integrantes</th><th>Descripción</th></tr>`;
+  trabGru.forEach(t=>{
+    html += `<tr>
+      <td>${t.fecha}</td>
+      <td>${t.area}</td>
+      <td style="text-align:left">${t.titulo}</td>
+      <td style="text-align:left">${t.integrantes}</td>
+      <td style="text-align:left">${t.descripcion}</td>
+    </tr>`;
+  });
+  html += `</table>
+      ${trabGru.length===0? "<em style='font-size:11px;'>Aún no hay trabajos grupales.</em>":""}
+    </div>
+  `;
+  content.innerHTML = html;
+}
+
+/* ==== MATERIAL VISTA ESTUDIANTE ==== */
+function renderVistaAlumnoMaterial(){
+  const base = getAlumnoBase();
+  const content = document.getElementById("content");
+  if(!base){
+    content.innerHTML="<div class='card'><em>No se encontró la cuenta del estudiante.</em></div>";
+    return;
+  }
+  const {materiales} = base;
+  let html = `
+    <h2 class="section-title">Material de estudio</h2>
+    <p class="subtitle">Material ordenado por áreas.</p>
+    <div class="card">
+  `;
+  if(!materiales.length){
+    html += "<em style='font-size:11px;'>Todavía no hay material subido.</em>";
+  }else{
+    AREAS.forEach(a=>{
+      const lista = materiales.filter(m=>m.area===a);
+      if(!lista.length) return;
+      html += `<h3 style="font-size:13px;margin-top:4px;">${a}</h3>
+        <ul style="font-size:11px;margin-left:18px;">`;
+      lista.forEach(m=>{
+        html += `<li><strong>${m.titulo}</strong>: ${m.descripcion} (<a href="${m.link}" target="_blank">${m.link}</a>)</li>`;
+      });
+      html += `</ul>`;
+    });
+  }
+  html += `</div>`;
+  content.innerHTML = html;
+}
+
+/* ==== COMUNICACIÓN VISTA ESTUDIANTE ==== */
+function renderVistaAlumnoComunicacion(){
+  const base = getAlumnoBase();
+  const content = document.getElementById("content");
+  if(!base){
+    content.innerHTML="<div class='card'><em>No se encontró la cuenta del estudiante.</em></div>";
+    return;
+  }
+  const {mensajesOrdenados} = base;
+  let html = `
+    <h2 class="section-title">Mensajes del maestro/a</h2>
+    <p class="subtitle">Avisos generales y mensajes personales.</p>
+    <div class="card">
+      <ul style="font-size:11px;list-style:none;padding-left:0;">`;
+  mensajesOrdenados.forEach(m=>{
+    html += `
+      <li style="margin-bottom:4px;">
+        <span class="pill">${m.fecha}</span> ${m.texto}
+      </li>`;
+  });
+  if(!mensajesOrdenados.length){
+    html += `<li><em style="font-size:11px;">No tienes mensajes.</em></li>`;
+  }
+  html += `</ul></div>`;
+  content.innerHTML = html;
+}
+
+/* ==== INICIO ==== */
+refreshLoginSubtitle();
+</script>
+</body>
+</html>
